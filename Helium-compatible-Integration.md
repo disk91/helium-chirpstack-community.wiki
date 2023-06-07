@@ -12,9 +12,17 @@ Compared to Helium Legacy console, chirpstack does not support multiple integrat
 ### Manual configuration
 
 If you need to configure a Helium retro-compatible integration, you need to create an integration with the following parameters:
-* endpoint of the https integration _http://helium-lbforwarder-1/capture/_
+* endpoint of the https integration _http://fwdlb:8082/capture/_
 * headers:
-  * 
+  * __htype__: type of integration, can be _http_ 
+  * __hendpoint__: url to call on every upink received
+  * __hverb__: type of call, can be _post_ or _put_
+  * __hheaders__: is a list of headers you want to pass like _{ "Authorization": "Bearer  jhfkhsldk", "Key" : "12356" }_ or _{}_
+  * __hurlparam__: is a list of params to be added to the url after the __hendpoint__ like _hheader_ in term of format
+  * __hid__: is a reference to helium legacy console, no need to be filled 
+
+  * __huptopic__: not yet supported
+  * __hdntopic__: not yet supported
 
 The _hendpoint_ will be called with every uplinks with a Helium payload enriched with hotspot location.
 
