@@ -10,6 +10,9 @@ Only if your device was on a legacy console with the same OUI as the Chirpstack 
 
 You can add a device into chripstack in a normal way... but ... you have a certain consideration to care about appEUI: Chripstack does not use appEUI and as a consequence it is setup to 0. Helium cares about appEUI. So if your device is setup with an appEUI set to 0, nothing special needs to be done. If your device has an appEUI already setup you will have to let Helium knows that appEUI. 
 
+![image](https://github.com/disk91/helium-chirpstack/assets/5033427/6e717630-02ca-4ac1-b9bd-904429ceefdc)
+
+
 For doing this, edit the device configuration / variable and create a variable named `app_eui` with value your appEUI hex string.
 
 ## ...
