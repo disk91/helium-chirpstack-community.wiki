@@ -28,6 +28,22 @@ The _hendpoint_ will be called with every uplinks with a Helium payload enriched
 
 The downlink url is given in every message, the path change for every uplink and the link is only valid for 1 minute after reception of the uplink. If you need asynchronous downlink, you need to use the Chirpstack API.
 
+### Add the app_eui into the Helium payload
+
+As Chirpstack does not use app_eui, you need to manually add it into the chirpstack structure to be processed by the forwarder. As the integration is at a group of devices, you need to add this information in the decoding object created by the **Codec** in the **Device_profile**.
+
+As an exemple you can add it that way:
+```
+function decodeUplink(input) {
+  return {
+    data: {
+      ...,
+      appeui: input.variables.app_eui
+    }
+  };
+}
+```
+
 ### External transformation
 
 You can also choose to receive the Chirpstack payload on your server and request a payload transformation and enrichement by calling the transformation service.
