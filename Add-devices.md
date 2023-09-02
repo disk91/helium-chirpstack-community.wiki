@@ -10,9 +10,8 @@ Only if your device was on a legacy console with the same OUI as the Chirpstack 
 
 You can add a device into chripstack in a normal way... but ... you have a certain consideration to care about appEUI: Chripstack does not use appEUI and as a consequence it is setup to 0. Helium cares about appEUI. So if your device is setup with an appEUI set to 0, nothing special needs to be done. If your device has an appEUI already setup you will have to let Helium knows that appEUI. 
 
-![image](https://github.com/disk91/helium-chirpstack/assets/5033427/6e717630-02ca-4ac1-b9bd-904429ceefdc)
+**Since version 1.4, the appEUI can be setup in the new field JOIN_EUI you see on device setup** you can setup your appEUI in the JoinEui field.
 
-
-For doing this, edit the device configuration / variable and create a variable named `app_eui` with value your appEUI hex string.
+The previous method is also working, you can setup the appEUI as a Device **Variable** named `app_eui` with the appEUI hextstring value. This second method must be used if you want to have the appEUI field in the http/mqtt helium payload using the forwarder component.
 
 ## ...
