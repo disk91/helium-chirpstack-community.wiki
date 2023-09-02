@@ -48,3 +48,22 @@ function decodeUplink(input) {
 
 You can also choose to receive the Chirpstack payload on your server and request a payload transformation and enrichement by calling the transformation service.
 
+## MQTT Integration
+
+The Chirpstack native MQTT integration is using the internal MQTT broker and is not a safe way to do integration for a public usage of Chirpstack, it also not allow to send message to an external broker.
+
+For this reason, we have implemented a connector to send your payload to an external MQTT broker. This connector is mostly compatible with the  Helium legacy console MQTT integration. The Payload is also transformed and enrich to be compatible with legacy Helium payload, including the Hotspot location information.
+
+MQTT integration will rely on an HTTP integration on Chirpstack to the *forwarder* component with the following configuration:
+* endpoint of the https integration _http://fwdlb:8082/capture/_
+* headers:
+  * __htype__: type of integration, can be _mqtt_ 
+  * __hendpoint__: mqtt url like mqtt(s)://user:password@mqtt.foo.bar:1883
+  * __huptopic__: The uplink topic to be used, like myApplication/{{device_id}}/upChannel, {{device_id}} will be replaced
+  * __hdntopic__: The downlink topic to be used, like myApplication/{{device_id}}/dwChannel, {{device_id}} is mandatory
+
+The connection to MQTT server will be made on first message and will maintain until we see no uplink for 2 hours on it.
+The downlink channel must specify the device_id, only devices having sent an uplink during the MQTT session validity will be authorized to receive a downlink for security reasons.
+
+The possible dynamically replaced variables in uplink topic name are: {{device_name}}, {{device_eui}}, {{organization_id}}, {{app_eui}}. On downlink topic name, only {{device_eui}} is supported, it is also mandatory.
+
