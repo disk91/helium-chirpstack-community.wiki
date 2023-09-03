@@ -67,3 +67,12 @@ The downlink channel must specify the device_id, only devices having sent an upl
 
 The possible dynamically replaced variables in uplink topic name are: {{device_name}}, {{device_eui}}, {{organization_id}}, {{app_eui}}. On downlink topic name, only {{device_eui}} is supported, it is also mandatory.
 
+The message format for the downlink requests is the following:
+```
+{
+   "payload_raw": "SGVsbG8sIHdvcmxkIQ==",
+   "port": 1,
+   "confirmed": false
+}
+```
+_payload_raw_ is a base64 Hex-String encoded corresponding to the bytes to be send. When payload contains `__clear_downlink_queue__`, encoded or not, the downlink queue on Chirpstack will be cleared.
