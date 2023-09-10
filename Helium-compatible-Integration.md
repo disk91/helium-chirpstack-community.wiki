@@ -60,12 +60,12 @@ MQTT integration will rely on an HTTP integration on Chirpstack to the *forwarde
   * __htype__: type of integration, can be _mqtt_ 
   * __hendpoint__: mqtt url like mqtt(s)://user:password@mqtt.foo.bar:1883
   * __huptopic__: The uplink topic to be used, like myApplication/{{device_id}}/upChannel, {{device_id}} will be replaced
-  * __hdntopic__: The downlink topic to be used, like myApplication/{{device_id}}/dwChannel, {{device_id}} is mandatory
+  * __hdntopic__: The downlink topic to be used, like myApplication/{{device_id}}/dwChannel, {{device_id}} is mandatory. {{device_id}} = `device_eui`
 
 The connection to MQTT server will be made on first message and will maintain until we see no uplink for 2 hours on it.
 The downlink channel must specify the device_id, only devices having sent an uplink during the MQTT session validity will be authorized to receive a downlink for security reasons.
 
-The possible dynamically replaced variables in uplink topic name are: {{device_name}}, {{device_eui}}, {{organization_id}}, {{app_eui}}. On downlink topic name, only {{device_eui}} is supported, it is also mandatory.
+The possible dynamically replaced variables in uplink topic name are: {{device_name}}, {{device_eui}}, {{organization_id}}, {{app_eui}}. On downlink topic name, only {{device_id}} is supported, it is also mandatory, {{device_id}} is `device_eui` on chirpstack.
 
 The message format for the downlink requests is the following:
 ```
