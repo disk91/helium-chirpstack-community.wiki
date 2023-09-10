@@ -20,6 +20,8 @@ Better to identify your application with a user agent for later possible API evo
 
 REST API is the easiest way to automate your action on Chirpstack as you can test your API online and easily construct your payload and debug your requests. You can access the [REST-API Chirpstack documentation](https://console.helium-iot.xyz/rest-api/).
 
+To generate the Curl command line, you can click on `Authorize` button and setup your authorization. You need to type **Bearer** followed by your *api-key*. Then you can use the `try it out` buttons in the documentation page.
+
 The Authorization is made the same way, adding `Authorization` or `Grpc-Metadata-Authorization` header:
 ```
 User-Agent: your-application-name
