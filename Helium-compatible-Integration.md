@@ -61,6 +61,7 @@ MQTT integration will rely on an HTTP integration on Chirpstack to the *forwarde
   * __hendpoint__: mqtt url like mqtt(s)://user:password@mqtt.foo.bar:1883
   * __huptopic__: The uplink topic to be used, like myApplication/{{device_id}}/upChannel, {{device_id}} will be replaced
   * __hdntopic__: The downlink topic to be used, like myApplication/{{device_id}}/dwChannel, {{device_id}} is mandatory. {{device_id}} = `device_eui`
+  * __hqos__: Select the QoS or MQTT messages to your broker, default is 2 from version 1.5.1 (0 previously), possible value 0,1,2
 
 The connection to MQTT server will be made on first message and will maintain until we see no uplink for 2 hours on it.
 The downlink channel must specify the device_id, only devices having sent an uplink during the MQTT session validity will be authorized to receive a downlink for security reasons.
