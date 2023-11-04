@@ -97,4 +97,4 @@ The message format for the location event is the following:
   "source": "GEO_RESOLVER_GNSS",
 }
 ```
-When __hloctopic__ is not defined and a `loc event` is reported, the default topic is be __huptopic__/location.
+When __hloctopic__ is not defined and a `loc event` is reported, the default topic is be `huptopic`/location.
