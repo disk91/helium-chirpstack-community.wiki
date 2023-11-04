@@ -86,15 +86,15 @@ _payload_raw_ is a base64 Hex-String encoded corresponding to the bytes to be se
 
 The message format for the location event is the following:
 ```
-{
-  "deviceEui" : "01a2b3c4d5060708",
-  "appEui" : "0102030405a6b7c8",
-  "deviceName" : "myDevice",
-  "orgId" : "1231-1315-1515315315",
-  "latitude" : 42.2,
-  "longitude": 3.5,
-  "accuracy": 20,
-  "source": "GEO_RESOLVER_GNSS",
-}
+ {
+    "dev_eui" : "01a2b3c4d5060708",
+    "app_eui" : "0102030405a6b7c8",
+    "organization_id" : "1231-1315-1515315315",
+    "name" : "myDevice",
+    "latitude" : 42.2,
+    "longitude": 3.5,
+    "accuracy": 20,
+    "source": "GEO_RESOLVER_GNSS",
+ }
 ```
 When __hloctopic__ is not defined and a `loc event` is reported, the default topic is be `huptopic`/location.
