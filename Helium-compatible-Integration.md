@@ -15,18 +15,23 @@ If you need to configure a Helium retro-compatible integration, you need to crea
 * endpoint of the https integration _http://fwdlb:8082/capture/_
 * headers:
   * __htype__: type of integration, can be _http_ 
-  * __hendpoint__: url to call on every upink received
+  * __hendpoint__: url to call on every uplink received
+  * __hlocendpoint__ : url to call on every location event received (works with semtechCloud location service)
   * __hverb__: type of call, can be _post_ or _put_
   * __hheaders__: is a list of headers you want to pass like _{ "Authorization": "Bearer  jhfkhsldk", "Key" : "12356" }_ or _{}_
   * __hurlparam__: is a list of params to be added to the url after the __hendpoint__ like _hheader_ in term of format
   * __hid__: is a reference to helium legacy console, no need to be filled 
 
-  * __huptopic__: not yet supported
-  * __hdntopic__: not yet supported
+  * __huptopic__: see mqtt documentation above
+  * __hloctopic__: see mqtt documentation above
+  * __hdntopic__: see mqtt documentation above
 
 The _hendpoint_ will be called with every uplinks with a Helium payload enriched with hotspot location.
+The _hlocendpoint_ will be called on every location event and contain the device location, this works with SemtechCloud location service.
 
-The downlink url is given in every message, the path change for every uplink and the link is only valid for 1 minute after reception of the uplink. If you need asynchronous downlink, you need to use the Chirpstack API.
+The downlink url is given in every uplink message, the path change for every uplink and the link is only valid for 1 minute after reception of the uplink. If you need asynchronous downlink, you need to use the Chirpstack API.
+
+The payload format for the loc event is described above in the MQTT section.
 
 ### Add the app_eui into the Helium payload
 
@@ -60,6 +65,7 @@ MQTT integration will rely on an HTTP integration on Chirpstack to the *forwarde
   * __htype__: type of integration, can be _mqtt_ 
   * __hendpoint__: mqtt url like mqtt(s)://user:password@mqtt.foo.bar:1883
   * __huptopic__: The uplink topic to be used, like myApplication/{{device_id}}/upChannel, {{device_id}} will be replaced
+  * __hloctopic__: The location topic to be used, like myApplication/{{device_id}}/locChannel, {{device_id}} will be replaced. This channel is only activated by loc event, like using the SemtechCloud location service.
   * __hdntopic__: The downlink topic to be used, like myApplication/{{device_id}}/dwChannel, {{device_id}} is mandatory. {{device_id}} = `device_eui`
   * __hqos__: Select the QoS or MQTT messages to your broker, default is 2 from version 1.5.1 (0 previously), possible value 0,1,2
 
@@ -77,3 +83,18 @@ The message format for the downlink requests is the following:
 }
 ```
 _payload_raw_ is a base64 Hex-String encoded corresponding to the bytes to be send. When payload contains `__clear_downlink_queue__`, encoded or not, the downlink queue on Chirpstack will be cleared.
+
+The message format for the location event is the following:
+```
+{
+  "deviceEui" : "01a2b3c4d5060708",
+  "appEui" : "0102030405a6b7c8",
+  "deviceName" : "myDevice",
+  "orgId" : "1231-1315-1515315315",
+  "latitude" : 42.2,
+  "longitude": 3.5,
+  "accuracy": 20,
+  "source": "GEO_RESOLVER_GNSS",
+}
+```
+When __hloctopic__ is not defined and a `loc event` is reported, the default topic is be __huptopic__/location.
