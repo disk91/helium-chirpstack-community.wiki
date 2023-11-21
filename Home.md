@@ -6,3 +6,8 @@ Please find response to the frequently asked questions about project use.
 - Questions about [HTTP integration](https://github.com/disk91/helium-chirpstack-community/wiki/Helium-compatible-Integration#http-integration)
 - Questions about [MQTT integration](https://github.com/disk91/helium-chirpstack-community/wiki/Helium-compatible-Integration#mqtt-integration)
 - Questions about [API](https://github.com/disk91/helium-chirpstack-community/wiki/API-Access)
+
+# Take a look to the video tour
+- [Getting started tour](https://youtu.be/HCp19QZ_moQ)
+- [Simple device migration tour](https://youtu.be/WMZE83u8YvU)
+- [Advanced device migration tour 1](https://youtu.be/d66PFnpViiw) and [2](https://youtu.be/LrbWCNBN6As)
