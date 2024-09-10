@@ -24,7 +24,10 @@ If you need to configure a Helium retro-compatible integration, you need to crea
 
   * __huptopic__: see mqtt documentation above
   * __hloctopic__: see mqtt documentation above
+  * __hacktopic__: see mqtt documentation above
+  * __hjointopic: : see mqtt documentation above
   * __hdntopic__: see mqtt documentation above
+  * __hformat__: see mqtt documentattion above
 
 The _hendpoint_ will be called with every uplinks with a Helium payload enriched with hotspot location.
 The _hlocendpoint_ will be called on every location event and contain the device location, this works with SemtechCloud location service.
@@ -64,10 +67,13 @@ MQTT integration will rely on an HTTP integration on Chirpstack to the *forwarde
 * headers:
   * __htype__: type of integration, can be _mqtt_ 
   * __hendpoint__: mqtt url like mqtt(s)://user:password@mqtt.foo.bar:1883
-  * __huptopic__: The uplink topic to be used, like myApplication/{{device_id}}/upChannel, {{device_id}} will be replaced
+  * __huptopic__: The uplink topic to be used, like myApplication/{{device_id}}/upChannel, {{device_id}} will be replaced. Payload can be Helium legacy (default) or Chirpstack.
   * __hloctopic__: The location topic to be used, like myApplication/{{device_id}}/locChannel, {{device_id}} will be replaced. This channel is only activated by loc event, like using the SemtechCloud location service.
   * __hdntopic__: The downlink topic to be used, like myApplication/{{device_id}}/dwChannel, {{device_id}} is mandatory. {{device_id}} = `device_eui`
+  * __hacktopic__: The ack event topic to be used, like myApplication/{{device_id}}/ackChannel, {{device_id}} will be replaced. This channel is only activated by ack event. Payload is always Chirpstack format.
+  * __hjointopic__: The join event topic to be used, like myApplication/{{device_id}}/joinChannel, {{device_id}} will be replaced. This channel is only activated by join event. Payload is always Chirpstack format.
   * __hqos__: Select the QoS or MQTT messages to your broker, default is 2 from version 1.5.1 (0 previously), possible value 0,1,2
+  * __hformat__: Select the payload format output, values are `helium` or `chirpstack`. default is `helium` 
 
 The connection to MQTT server will be made on first message and will maintain until we see no uplink for 2 hours on it.
 The downlink channel must specify the device_id, only devices having sent an uplink during the MQTT session validity will be authorized to receive a downlink for security reasons.
