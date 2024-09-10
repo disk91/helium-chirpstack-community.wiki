@@ -25,7 +25,7 @@ If you need to configure a Helium retro-compatible integration, you need to crea
   * __huptopic__: see mqtt documentation above
   * __hloctopic__: see mqtt documentation above
   * __hacktopic__: see mqtt documentation above
-  * __hjointopic: : see mqtt documentation above
+  * __hjointopic__: : see mqtt documentation above
   * __hdntopic__: see mqtt documentation above
   * __hformat__: see mqtt documentattion above
 
