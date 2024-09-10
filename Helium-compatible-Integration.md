@@ -16,7 +16,9 @@ If you need to configure a Helium retro-compatible integration, you need to crea
 * headers:
   * __htype__: type of integration, can be _http_ 
   * __hendpoint__: url to call on every uplink received
-  * __hlocendpoint__ : url to call on every location event received (works with semtechCloud location service)
+  * __hlocendpoint__ : url to call on every location event received (works with semtechCloud location service) (optional)
+  * __hackendpoint__ : url to call on every ack event received (optional)
+  * __hjoinendpoint__ : url to call on every join event received (optional)
   * __hverb__: type of call, can be _post_ or _put_
   * __hheaders__: is a list of headers you want to pass like _{ "Authorization": "Bearer  jhfkhsldk", "Key" : "12356" }_ or _{}_
   * __hurlparam__: is a list of params to be added to the url after the __hendpoint__ like _hheader_ in term of format
