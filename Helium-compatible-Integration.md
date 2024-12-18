@@ -67,9 +67,9 @@ For this reason, we have implemented a connector to send your payload to an exte
 MQTT integration will rely on an HTTP integration on Chirpstack to the *forwarder* component with the following configuration:
 * endpoint of the https integration _http://fwdlb:8082/capture/_
 * headers:
-  * __htype__: type of integration, can be _mqtt_ 
-  * __hendpoint__: mqtt url like mqtt(s)://user:password@mqtt.foo.bar:1883
-  * __huptopic__: The uplink topic to be used, like myApplication/{{device_id}}/upChannel, {{device_id}} will be replaced. Payload can be Helium legacy (default) or Chirpstack.
+  * __htype__: type of integration, can be _mqtt_. Mandatory field.
+  * __hendpoint__: mqtt url like mqtt(s)://user:password@mqtt.foo.bar:1883. Mandatory field.
+  * __huptopic__: The uplink topic to be used, like myApplication/{{device_id}}/upChannel, {{device_id}} will be replaced. Payload can be Helium legacy (default) or Chirpstack. Mandatory field.
   * __hloctopic__: The location topic to be used, like myApplication/{{device_id}}/locChannel, {{device_id}} will be replaced. This channel is only activated by loc event, like using the SemtechCloud location service.
   * __hdntopic__: The downlink topic to be used, like myApplication/{{device_id}}/dwChannel, {{device_id}} is mandatory. {{device_id}} = `device_eui`
   * __hacktopic__: The ack event topic to be used, like myApplication/{{device_id}}/ackChannel, {{device_id}} will be replaced. This channel is only activated by ack event. Payload is always Chirpstack format.
