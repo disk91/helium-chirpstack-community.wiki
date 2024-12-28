@@ -92,6 +92,9 @@ The message format for the downlink requests is the following:
 ```
 _payload_raw_ is a base64 Hex-String encoded corresponding to the bytes to be send. When payload contains `__clear_downlink_queue__`, encoded or not, the downlink queue on Chirpstack will be cleared.
 
+In the case of `CLASS C` device, the MQTT subscription must be open first with an uplink message from the device and maintained with a fake downlink message send once an hour. Fake downlink message have port value -1 and same format as a normal downlink.
+
+
 The message format for the location event is the following:
 ```
  {
