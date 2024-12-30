@@ -92,8 +92,7 @@ The message format for the downlink requests is the following:
 ```
 _payload_raw_ is a base64 Hex-String encoded corresponding to the bytes to be send. When payload contains `__clear_downlink_queue__`, encoded or not, the downlink queue on Chirpstack will be cleared.
 
-In the case of `CLASS C` device, the MQTT subscription must be open first with an uplink message from the device and maintained with a fake downlink message send once an hour. Fake downlink message have port value -1 and same format as a normal downlink.
-
+In the case of `CLASS C` device, the MQTT subscription must be open first with an uplink message from the device and can be maintained with a fake single downlink message for the whole fleet sent once an hour. Fake downlink message have port value -1 and same format as a normal downlink. As HPR load balancer also disconnects the hotspots from the LNS, to get a long tail class C working, the device must have a regular communication with the LNS, like every 15 - 30 minutes. This will also maintain the forwarder subscription to the downlink topic or resume it.
 
 The message format for the location event is the following:
 ```
