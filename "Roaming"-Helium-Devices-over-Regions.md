@@ -24,7 +24,7 @@ With chirpstack natively, you can't really address these situations as the devic
 
 The only thing that needs to be configure to enable this feature is to create different device profile with similar name in the tenant for each of the region you want to support.
 
-<img width="1033" alt="image" src="https://github.com/disk91/helium-chirpstack/assets/5033427/502417f9-887c-4f1c-9331-c1f5fea92489">
+<img width="1033" alt="image" src="https://github.com/disk91/helium-chirpstack-community/assets/5033427/502417f9-887c-4f1c-9331-c1f5fea92489">
 
 The device_profile name contains the region and the name, make sure you maintain this name structure in your setup.
 
