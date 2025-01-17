@@ -28,5 +28,13 @@ The only thing that needs to be configure to enable this feature is to create di
 
 The device_profile name contains the region and the name, make sure you maintain this name structure in your setup.
 
+### Testing
+
+When you test roaming feature, you need to take certain points into account:
+- you need to have at least 1 minutes in between JOIN or your JOIN will be ignored for roaming
+- The first Join received will be rejected by LNS but it will switch the configuration, the next one will be accepted on the right region
+- In Chirpstack, the Device Profile (region) will not be updated in the *UI* until you exit the device page and re-enter into it (changing the tab is not sufficient)
+
+
 
  
