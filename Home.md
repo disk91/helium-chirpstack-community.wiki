@@ -8,7 +8,7 @@ Please find response to the frequently asked questions about project use.
 - Questions about [MQTT integration](https://github.com/disk91/helium-chirpstack-community/wiki/Helium-compatible-Integration#mqtt-integration)
 - Questions about [API](https://github.com/disk91/helium-chirpstack-community/wiki/API-Access)
 - Questions about [DECODER](https://github.com/disk91/helium-chirpstack-community/wiki/Create-Chirpstack-Decoding-Function)
-- Questions about [DEVICES](https://)
+- Questions about [DEVICES](https://github.com/disk91/helium-chirpstack-community/wiki/Device-related-questions)
 
 # Take a look to the video tour
 - [Getting started tour](https://youtu.be/HCp19QZ_moQ)
