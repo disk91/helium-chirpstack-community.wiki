@@ -6,10 +6,10 @@
 
 **Solution** - There is no software solution solve the physical solution but you can give more chance to the device to connect by reseting the DevNonce list. This can be done through the API. The easiest way to do it is the following:
 
-1 - create an API key
-2 - Go to top right menu, select `API Documentation`
-3 - Click on `Authorize` and enter `Bearer ` + your API Key and connect
-4 - Go to endpoint [DELETE /api/devices/{devEui}/dev-nonces](https://console.heyiot.xyz/rest-api/#/DeviceService/DeviceService_FlushDevNonces) 
-5 - Click on `Try it out`
-6 - Enter the device EUI in the input box
-7 - Execute
+1. create an API key
+2. Go to top right menu, select `API Documentation`
+3. Click on `Authorize` and enter `Bearer ` + your API Key and connect
+4. Go to endpoint [DELETE /api/devices/{devEui}/dev-nonces](https://console.heyiot.xyz/rest-api/#/DeviceService/DeviceService_FlushDevNonces) 
+5. Click on `Try it out`
+6. Enter the device EUI in the input box
+7. Execute
